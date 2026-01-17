@@ -31,5 +31,5 @@ ___
 
 ___
 ## Downloads
-* [https://github.com/neos-sdi/adfsmfa/releases](https://github.com/neos-sdi/adfsmfa/releases)
+* [https://github.com/redhook62/adfssmfa/releases](https://github.com/redhook62/adfsmfa/releases)
 ___
