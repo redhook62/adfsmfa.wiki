@@ -1,3 +1,205 @@
+# 2025
+
+# MFA 3.1 (August 2025) for ADFS (2025/2022/2019/2016/2012R2)
+### 08/01/2025 / Build : **3.1.2508.0**
+
+#### Enhancements
+- Following the requests made in this issue  [375](https://github.com/redhook62/adfsmfa/issues/375)
+
+for inter-server communication, the number of simultaneous connections has been updated from 256 to 32K.
+For your information, a handle is retained by a TCP socket at the operating system level for 4 minutes, even if the socket is closed by the application (TCP cache). Generally, this setting applies to everyone. However, and from experience, in a highly transactional environment, it is sometimes necessary to lower the TCP connection cache duration below 4 minutes, for example, 30 seconds.
+If you disable anti-replay, there will no longer be remote calls, which was not fully effective.
+
+Uninstall prior msi (3.x.xxxx.x)
+install this one (3.1.2508.0)
+
+# 2024
+
+# MFA 3.1 (November 2024) for ADFS (2025/2022/2019/2016/2012R2)
+### 11/07/2024 / Build : **3.1.2411.0**
+
+#### Bugs
+- Fixed issue : [354](https://github.com/neos-sdi/adfsmfa/issues/354), updated nuget packages that cause problems. Packages that cause bugs are now in version 6.36.0.  
+Correction on the consideration of fido alliance metadata, solving a problem when loading the repository.
+Investigations, on the latest Microsoft package updates and the associated breaking changes...
+
+Uninstall prior msi (3.x.xxxx.x)
+install this one (3.1.2411.0)
+
+# MFA 3.1 (October 2024) for ADFS (2022/2019/2016/2012R2)
+### 10/03/2024 / Build : **3.1.2410.0**
+
+#### Bugs
+- Fixed issue : [354](https://github.com/neos-sdi/adfsmfa/issues/354), updated nuget packages that cause problems. Packages that cause bugs are now in version 6.36.0 
+
+#### Enhancements
+- Update of nuget packages
+
+Uninstall prior msi (3.x.xxxx.x)
+install this one (3.1.2410.0)
+
+# MFA 3.1 (September 2024) for ADFS (2022/2019/2016/2012R2)
+### 09/12/2024 / Build : **3.1.2409.0**
+
+#### Bugs
+- Fixed issue on the **Import-MFAUsersADDS** where the parameter **-LDAPFilter** was a mandatory. Now this parameter is optional  
+#### Enhancements
+- Update of nuget packages
+
+Uninstall prior msi (3.x.xxxx.x)
+install this one (3.1.2409.0)
+
+
+# MFA 3.1 (May 2024) for ADFS (2022/2019/2016/2012R2)
+### 05/10/2024 / Build : **3.1.2405.0**
+
+#### Bugs
+- Fixed issue when CultureInfo is not supported by ADFS (eg: lcid = 4096) see : [340](https://github.com/neos-sdi/adfsmfa/discussions/340)
+#### Enhancements
+- RU translation update (thanks to @oldrid) 
+
+Uninstall prior msi (3.x.xxxx.x)
+install this one (3.1.2405.0)
+
+# MFA 3.1 (March 2024) for ADFS (2022/2019/2016/2012R2)
+### 03/28/2024 / Build : **3.1.2403.1**
+
+#### Bugs
+- Fixed issue when registering the pluggin with Register-MFASystem see : [334](https://github.com/neos-sdi/adfsmfa/discussions/334)
+
+Uninstall prior msi (3.x.xxxx.x)
+install this one (3.1.2403.1)
+
+
+### 03/22/2024 / Build : **3.1.2403.0**
+
+#### Bugs
+- Fixed a UI issue on the standard ADDS interface when registering a user. see : [Issue 330](https://github.com/neos-sdi/adfsmfa/issues/330)
+ 
+#### Enhancements
+- Added a **-ForDebug** parameter to the **Export-MFASystemConfiguration** cmdlet. I will ask you to attach the generated file for any issue.
+
+Uninstall prior msi (3.x.xxxx.x)
+install this one (3.1.2403.0)
+
+
+# MFA 3.1 (February 2024) for ADFS (2022/2019/2016/2012R2)
+### 02/23/2024 / Build : **3.1.2402.0**
+
+#### Bugs
+- Fixed exception on Cmdlet Add-MFAUsers (only ADDS configuration)
+- Fixed Add User in MMC (only ADDS configuration)
+
+Thanks to @TerrierX for finding these old bugs.
+
+Really very surprised that this hasn't been reported before, because this bug is several years old.
+Remember that we are making this extension primarily for developers and system administrators and this in our free time. 
+We therefore invite you all to report bugs to us when you encounter them. 
+For installation and configuration issues, please first read the entire Wiki provided.  
+
+Uninstall prior msi (3.x.xxxx.x)
+install this one (3.1.2402.0)
+
+# 2023
+
+# MFA 3.1 (December 2023) for ADFS (2022/2019/2016/2012R2)
+### 12/11/2023 / Build : **3.1.2312.0**
+
+#### Bugs
+- Fixed StackOverflow exception when using "lock User on this provider" when user's default provider is "Choose".
+- Fixed Invalid Security Descriptor on MFA Service startup.
+
+Uninstall prior msi (3.x.xxxx.x)
+install this one (3.1.2312.0)
+
+# MFA 3.1 (October 2023) for ADFS (2022/2019/2016/2012R2)
+### 09/25/2023 / Build : **3.1.2310.0**
+
+#### Enhancements
+- Fixed German translation errors #311
+thanks to @derSchweiger for his contibution
+
+Uninstall prior msi (3.x.xxxx.x)
+install this one (3.1.2310.0)
+
+# MFA 3.1 (June 2023) for ADFS (2022/2019/2016/2012R2)
+### 05/30/2023 / Build : **3.1.2306.0**
+
+#### Enhancements
+- Added the ability to send multipart emails (html and txt), for cavemen who don't have recent email software, or for security reasons...
+refer to the Wiki: [email provider configuration](https://github.com/neos-sdi/adfsmfa/wiki/08C-MFA%20Email%20Provider)
+
+Uninstall prior msi (3.x.xxxx.x)
+install this one (3.1.2306.0)
+
+# MFA 3.1 (May 2023) for ADFS (2022/2019/2016/2012R2)
+### 04/28/2023 / Build : **3.1.2305.0**
+
+#### Enhancements
+- Delayed SID/WebAuthN metadata quey at startup of the MFA Service to avoid error present in eventlog
+
+Uninstall prior msi (3.x.xxxx.x)
+install this one (3.1.2305.0)
+
+# MFA 3.1 (April 2023) for ADFS (2022/2019/2016/2012R2)
+### 03/29/2023 / Build : **3.1.2304.0**
+
+#### Enhancements
+- Improved interop attributes for mailslots components, linked to Framework patches.
+  (You are strongly encouraged to upgrade)
+
+#### Bugs
+- Fixed incorrect display of servers in the MMC (if more than 3 servers)
+
+Uninstall prior msi (3.x.xxxx.x)
+install this one (3.1.2304.0)
+
+# MFA 3.1 (March 2023) for ADFS (2022/2019/2016/2012R2)
+### 03/15/2023 / Build : **3.1.2303.0**
+
+#### Enhancements
+### Good news for developers
+**This version does not bring any modifications for the runtime.**
+
+However the source code is compatible with **Visual Studio 2022** (VS 2017 previously). 
+All versions of Visual Studio can be used from then VS2015.
+
+The installation procedure now uses WIX 4 (previously Wix 3), so only Visual Studio 2019 and 2022 support Wix 4 extensions.
+The Framework runtime model remains at version 4.7.2.
+
+You need to install the extension for Wix 4
+- Visual Studio 2022 by HeatWave: https://marketplace.visualstudio.com/items?itemName=FireGiant.FireGiantHeatWaveDev17
+- Visual Studio 2019 by HeatWave: https://marketplace.visualstudio.com/items?itemName=FireGiant.FireGiantHeatWaveDev16
+- It will also be necessary to update the Nuget packages present in the Nuget configuration files.
+
+The next version will certainly be 4.0, but in a while...
+
+Uninstall prior msi (3.x.xxxx.x)
+install this one (3.1.2303.0)
+
+# MFA 3.1 (February 2023) for ADFS (2022/2019/2016/2012R2)
+### 01/30/2023 / Build : **3.1.2302.0**
+
+#### Enhancements
+- Added property **LDAPFilter** to cmdlet **Import-MFAUsersADDS**
+`
+Sample : PS>
+Import-MFAUsersADDS -LDAPPath "dc=domain,dc=com" -LDAPFilter "(memberof=CN=my Users,OU=Extranet,DC=domain,DC=com)"
+`
+
+Uninstall prior msi (3.x.xxxx.x)
+install this one (3.1.2302.0)
+
+# MFA 3.1 (January 2023) for ADFS (2022/2019/2016/2012R2)
+### 01/03/2023 / Build : **3.1.2301.0**
+
+#### Bug
+- Solved : Get-MFAUsers Cmdlet now filter by default disabled users.
+- Solved : When ForceWizard feature is activated, when exiting MFA the user was redirected to "Manage My Options".
+
+Uninstall prior msi (3.x.xxxx.x)
+install this one (3.1.2301.0)
+
 # 2022
 
 # MFA 3.1 (December 2022) for ADFS (2022/2019/2016/2012R2)
